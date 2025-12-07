@@ -26,6 +26,8 @@ interface AppContextType {
   aulas: Aula[];
   adicionarAluno: (aluno: Omit<Aluno, "id">) => string; // Retorna o ID do aluno criado
   adicionarAula: (aula: Omit<Aula, "id">) => void;
+  removerAluno: (id: string) => void;
+  removerAula: (id: string) => void;
   resetarDados: () => void;
 }
 
@@ -195,6 +197,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
     );
   };
 
+  const removerAluno = (id: string) => {
+    setAlunos((prevAlunos) => prevAlunos.filter((aluno) => aluno.id !== id));
+  };
+
+  const removerAula = (id: string) => {
+    setAulas((prevAulas) => {
+      const aulaRemovida = prevAulas.find((aula) => aula.id === id);
+      if (aulaRemovida) {
+        // Atualizar contador de aulas realizadas do aluno ao remover a aula
+        setAlunos((prevAlunos) =>
+          prevAlunos.map((aluno) =>
+            aluno.id === aulaRemovida.alunoId && aluno.aulasRealizadas > 0
+              ? { ...aluno, aulasRealizadas: aluno.aulasRealizadas - 1 }
+              : aluno
+          )
+        );
+      }
+      return prevAulas.filter((aula) => aula.id !== id);
+    });
+  };
+
   const resetarDados = () => {
     if (typeof window !== "undefined") {
       localStorage.removeItem("driving-instructor-alunos");
@@ -211,6 +234,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         aulas,
         adicionarAluno,
         adicionarAula,
+        removerAluno,
+        removerAula,
         resetarDados,
       }}
     >

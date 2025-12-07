@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useApp } from "../../context/AppContext";
 
 export default function AlunosPage() {
-  const { alunos } = useApp();
+  const { alunos, removerAluno } = useApp();
+
+  const handleRemoverAluno = (id: string, nome: string) => {
+    if (window.confirm(`Tem certeza que deseja excluir o aluno "${nome}"?`)) {
+      removerAluno(id);
+    }
+  };
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -45,6 +51,9 @@ export default function AlunosPage() {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Status
                   </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    Ações
+                  </th>
                 </tr>
               </thead>
               <tbody className="bg-white divide-y divide-gray-200">
@@ -71,6 +80,15 @@ export default function AlunosPage() {
                       >
                         {aluno.status}
                       </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <button
+                        onClick={() => handleRemoverAluno(aluno.id, aluno.nome)}
+                        className="text-red-600 hover:text-red-800 transition-colors duration-200"
+                        title="Excluir aluno"
+                      >
+                        🗑️
+                      </button>
                     </td>
                   </tr>
                 ))}

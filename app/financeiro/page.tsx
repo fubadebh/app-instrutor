@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useApp } from "../../context/AppContext";
 
 export default function FinanceiroPage() {
-  const { aulas, alunos } = useApp();
+  const { aulas, alunos, removerAula } = useApp();
+
+  const handleRemoverAula = (id: string, nomeAluno: string) => {
+    if (window.confirm(`Tem certeza que deseja excluir a aula de "${nomeAluno}"?`)) {
+      removerAula(id);
+    }
+  };
 
   // Calcular total faturamento (soma TODAS as aulas)
   const totalFaturamento = aulas.reduce((total, aula) => total + aula.valor, 0);
@@ -103,6 +109,9 @@ export default function FinanceiroPage() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       Data
                     </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      Ações
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
@@ -123,6 +132,15 @@ export default function FinanceiroPage() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="text-sm text-gray-900">{dataFormatada}</div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <button
+                            onClick={() => handleRemoverAula(aula.id, aluno?.nome || "Aluno não encontrado")}
+                            className="text-red-600 hover:text-red-800 transition-colors duration-200"
+                            title="Excluir aula"
+                          >
+                            🗑️
+                          </button>
                         </td>
                       </tr>
                     );
