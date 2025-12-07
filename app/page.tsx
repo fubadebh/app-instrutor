@@ -12,6 +12,7 @@ export default function Home() {
       alert("Dados resetados com sucesso!");
     }
   };
+
   return (
     <main className="min-h-screen bg-gray-50">
       {/* Cabeçalho */}
@@ -104,3 +105,4 @@ export default function Home() {
       </footer>
     </main>
   );
+}
